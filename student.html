@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="theme-light">
+  <header class="topbar">
+    <button class="hamburger" aria-label="Toggle menu">☰</button>
+    <div class="brand">Student Dashboard</div>
+    <div class="top-actions">
+      <button id="toggleTheme" class="ghost">Dark mode</button>
+      <a href="login.html" class="ghost">Logout</a>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Primary">
+    <div class="sidebar-brand">🎓 Student</div>
+    <ul class="menu">
+      <li class="menu-item active" data-section="s-overview"><span>Dashboard</span></li>
+      <li class="menu-item has-sub">
+        <span>Courses ▾</span>
+        <ul class="submenu">
+          <li class="submenu-item" data-section="s-modules"><span>Modules</span></li>
+          <li class="submenu-item" data-section="s-assignments"><span>Assignments</span></li>
+          <li class="submenu-item" data-section="s-materials"><span>Materials</span></li>
+        </ul>
+      </li>
+      <li class="menu-item has-sub">
+        <span>Grades <span id="badgeNewGrades" class="badge hidden">New</span> ▾</span>
+        <ul class="submenu">
+          <li class="submenu-item" data-section="s-grades"><span>My grades</span></li>
+          <li class="submenu-item" data-section="s-export"><span>Export CSV</span></li>
+        </ul>
+      </li>
+      <li class="menu-item has-sub">
+        <span>Messages <span id="badgeUnread" class="badge hidden">0</span> ▾</span>
+        <ul class="submenu">
+          <li class="submenu-item" data-section="s-messages"><span>Inbox</span></li>
+          <li class="submenu-item" data-section="s-forum"><span>Forum/Q&A</span></li>
+        </ul>
+      </li>
+      <li class="menu-item" data-section="s-attendance"><span>Attendance</span></li>
+      <li class="menu-item" data-section="s-timetable"><span>Timetable</span></li>
+      <li class="menu-item" data-section="s-profile"><span>Profile</span></li>
+      <li class="menu-item" data-section="s-settings"><span>Settings</span></li>
+    </ul>
+  </aside>
+
+  <main class="content with-sidebar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <span>Student</span> › <span id="crumb">Dashboard</span>
+    </nav>
+
+    <!-- Overview -->
+    <section id="s-overview" class="section active">
+      <div class="card">
+        <h2>Welcome</h2>
+        <div id="studentInfo"></div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Weekly activity</h3><div id="stuWeekly"></div></div>
+        <div class="card"><h3>Course progress</h3><div id="stuProgress"></div></div>
+        <div class="card"><h3>New announcements</h3><div id="stuAnnouncements"></div></div>
+      </div>
+    </section>
+
+    <!-- Modules -->
+    <section id="s-modules" class="section">
+      <div class="card">
+        <h2>Modules</h2>
+        <div id="studentModules"></div>
+      </div>
+    </section>
+
+    <!-- Assignments -->
+    <section id="s-assignments" class="section">
+      <div class="card">
+        <h2>Assignments</h2>
+        <form id="assignmentForm">
+          <input type="text" id="assignmentTitle" placeholder="Assignment title" required/>
+          <input type="file" id="assignmentFile" required/>
+          <button type="submit" class="primary">Upload</button>
+        </form>
+        <div style="margin-top:10px;">
+          <h4>Your submissions</h4>
+          <ul id="studentSubmissions" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Materials -->
+    <section id="s-materials" class="section">
+      <div class="card">
+        <h2>Materials</h2>
+        <div id="materialsArea"></div>
+      </div>
+    </section>
+
+    <!-- Grades -->
+    <section id="s-grades" class="section">
+      <div class="card">
+        <h2>My grades</h2>
+        <div id="gradesArea"></div>
+      </div>
+    </section>
+
+    <!-- Export -->
+    <section id="s-export" class="section">
+      <div class="card">
+        <h2>Export</h2>
+        <button id="exportGrades" class="ghost">Export grades CSV</button>
+      </div>
+    </section>
+
+    <!-- Messages -->
+    <section id="s-messages" class="section">
+      <div class="card">
+        <h2>Messages</h2>
+        <form id="messageForm">
+          <input type="text" id="messageTo" placeholder="Lecturer name" required/>
+          <textarea id="messageText" placeholder="Write your message..." required></textarea>
+          <button type="submit" class="primary">Send</button>
+        </form>
+        <div style="margin-top:10px;">
+          <h4>Inbox</h4>
+          <ul id="studentInbox" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forum -->
+    <section id="s-forum" class="section">
+      <div class="card">
+        <h2>Forum/Q&A</h2>
+        <form id="forumAsk">
+          <input type="text" id="forumQuestion" placeholder="Ask a question..." required/>
+          <input type="text" id="forumTags" placeholder="Tags (comma separated)"/>
+          <button type="submit" class="primary">Post</button>
+        </form>
+        <input type="search" id="forumSearch" placeholder="Search questions/tags"/>
+        <div id="forumList"></div>
+      </div>
+    </section>
+
+    <!-- Attendance -->
+    <section id="s-attendance" class="section">
+      <div class="card">
+        <h2>Attendance</h2>
+        <form id="attendanceCheckin">
+          <input type="text" id="attModuleSel" placeholder="Module title" required/>
+          <button type="submit" class="primary">Check in</button>
+        </form>
+        <div id="attendanceMy"></div>
+      </div>
+    </section>
+
+    <!-- Timetable -->
+    <section id="s-timetable" class="section">
+      <div class="card">
+        <h2>Timetable</h2>
+        <div id="timetableStudent"></div>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section id="s-profile" class="section">
+      <div class="card">
+        <h2>Profile</h2>
+        <form id="profileForm" class="grid-2">
+          <div>
+            <label class="field-label">Avatar</label>
+            <input type="file" id="profileAvatar"/>
+          </div>
+          <div>
+            <label class="field-label">Bio</label>
+            <input type="text" id="profileBio" placeholder="Your bio"/>
+          </div>
+          <div>
+            <label class="field-label">Contact</label>
+            <input type="text" id="profileContact" placeholder="WhatsApp, phone, etc."/>
+          </div>
+          <div>
+            <label class="field-label">Registration No</label>
+            <input type="text" id="profileRegNo" disabled/>
+          </div>
+          <button type="submit" class="primary">Save</button>
+        </form>
+        <div id="profileView" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="s-settings" class="section">
+      <div class="card">
+        <h2>Settings</h2>
+        <button id="toggleTheme2" class="ghost">Toggle dark mode</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

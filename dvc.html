@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DVC dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="theme-light">
+  <header class="topbar">
+    <button class="hamburger" aria-label="Toggle menu">☰</button>
+    <div class="brand">DVC Dashboard</div>
+    <div class="top-actions">
+      <button id="toggleTheme" class="ghost">Dark mode</button>
+      <a href="login.html" class="ghost">Logout</a>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Primary">
+    <div class="sidebar-brand">📊 DVC</div>
+    <ul class="menu">
+      <li class="menu-item active" data-section="d-overview"><span>Dashboard</span></li>
+      <li class="menu-item has-sub">
+        <span>Approvals <span id="badgePendingAll" class="badge hidden">0</span> ▾</span>
+        <ul class="submenu">
+          <li class="submenu-item" data-section="d-approve-users"><span>Users</span></li>
+          <li class="submenu-item" data-section="d-approve-posts"><span>Posts</span></li>
+          <li class="submenu-item" data-section="d-approve-materials"><span>Materials</span></li>
+        </ul>
+      </li>
+      <li class="menu-item" data-section="d-forum"><span>Forum/Q&A</span></li>
+      <li class="menu-item" data-section="d-attendance"><span>Attendance</span></li>
+      <li class="menu-item" data-section="d-timetable"><span>Timetable</span></li>
+      <li class="menu-item" data-section="d-reports"><span>Reports</span></li>
+      <li class="menu-item" data-section="d-audit"><span>Audit log</span></li>
+      <li class="menu-item" data-section="d-settings"><span>Settings</span></li>
+    </ul>
+  </aside>
+
+  <main class="content with-sidebar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <span>DVC</span> › <span id="crumb">Dashboard</span>
+    </nav>
+
+    <!-- Overview -->
+    <section id="d-overview" class="section active">
+      <div class="grid-3">
+        <div class="card"><h3>Weekly activity</h3><div id="dvcWeekly"></div></div>
+        <div class="card"><h3>Student growth</h3><div id="dvcGrowth"></div></div>
+        <div class="card"><h3>Content approvals</h3><div id="dvcContent"></div></div>
+      </div>
+      <div class="card">
+        <h3>Latest announcements</h3>
+        <div id="dvcAnnouncements"></div>
+      </div>
+    </section>
+
+    <!-- Approvals: users -->
+    <section id="d-approve-users" class="section">
+      <div class="card">
+        <h2>Approve users</h2>
+        <div class="filter-bar">
+          <button class="filter-chip active" data-filter="pending">Pending</button>
+          <button class="filter-chip" data-filter="approved">Approved</button>
+          <button class="filter-chip" data-filter="rejected">Rejected</button>
+          <button class="filter-chip" data-filter="all">All</button>
+          <input type="search" id="userSearch" placeholder="Search name/email/reg no..." />
+          <div class="page-size">
+            <label class="field-label">Per page</label>
+            <select id="pageSize"><option>5</option><option selected>10</option><option>20</option></select>
+          </div>
+          <button id="exportPendingStudents" class="ghost">Export pending students</button>
+        </div>
+        <div id="userApprovalPanel"></div>
+        <div class="pagination">
+          <button id="prevPage">Prev</button>
+          <span class="current" id="pageInfo"></span>
+          <button id="nextPage">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approvals: posts -->
+    <section id="d-approve-posts" class="section">
+      <div class="card">
+        <h2>Approve posts</h2>
+        <div id="approvalPanel"></div>
+      </div>
+    </section>
+
+    <!-- Approvals: materials -->
+    <section id="d-approve-materials" class="section">
+      <div class="card">
+        <h2>Approve materials</h2>
+        <div id="materialApproval"></div>
+      </div>
+    </section>
+
+    <!-- Forum -->
+    <section id="d-forum" class="section">
+      <div class="card">
+        <h2>Forum moderation</h2>
+        <input type="search" id="forumSearchDvc" placeholder="Search questions/tags"/>
+        <div id="forumListDvc"></div>
+      </div>
+    </section>
+
+    <!-- Attendance -->
+    <section id="d-attendance" class="section">
+      <div class="card">
+        <h2>Attendance overview</h2>
+        <button id="exportAttendanceAll" class="ghost">Export attendance CSV</button>
+        <div id="attendanceOverview"></div>
+      </div>
+    </section>
+
+    <!-- Timetable -->
+    <section id="d-timetable" class="section">
+      <div class="card">
+        <h2>Timetable</h2>
+        <div id="timetableDvc"></div>
+      </div>
+    </section>
+
+    <!-- Reports -->
+    <section id="d-reports" class="section">
+      <div class="card">
+        <h2>Reports</h2>
+        <ul class="bullets">
+          <li><strong>Users:</strong> Export pending/approved lists</li>
+          <li><strong>Content:</strong> Posts/materials oversight counts</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Audit -->
+    <section id="d-audit" class="section">
+      <div class="card">
+        <h2>Audit log</h2>
+        <div id="auditLogView"></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="d-settings" class="section">
+      <div class="card">
+        <h2>Settings</h2>
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Theme</label>
+            <button id="toggleTheme2" class="ghost">Toggle dark mode</button>
+          </div>
+          <div>
+            <label class="field-label">Clear notifications</label>
+            <button id="clearBadges" class="ghost">Clear badges</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

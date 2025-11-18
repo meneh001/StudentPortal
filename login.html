@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="theme-light">
+  <header class="topbar">
+    <button class="hamburger" aria-label="Toggle menu">☰</button>
+    <div class="brand">E‑Learning Portal</div>
+    <div class="top-actions">
+      <button id="toggleTheme" class="ghost">Dark mode</button>
+      <a href="signup.html" class="ghost">Signup</a>
+    </div>
+  </header>
+
+  <main class="content">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <span>Home</span> › <span>Login</span>
+    </nav>
+
+    <section class="card">
+      <h2>Login</h2>
+      <form id="loginForm" autocomplete="off">
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Full name</label>
+            <input type="text" id="loginName" required/>
+          </div>
+          <div>
+            <label class="field-label">Role</label>
+            <select id="loginRole" required>
+              <option value="">Select</option>
+              <option value="student">Student</option>
+              <option value="lecturer">Lecturer</option>
+              <option value="principal">Principal/DVC</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="loginRegWrapper" class="hidden">
+          <label class="field-label">Registration/Admission number</label>
+          <input type="text" id="loginRegNo"/>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Access code (optional)</label>
+            <input type="text" id="loginAccessCode" placeholder="Enter code if provided"/>
+          </div>
+          <div>
+            <label class="field-label">Remember me</label>
+            <input type="checkbox" id="rememberMe"/>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary">Login</button>
+        </div>
+        <div id="loginFeedback" class="info-banner hidden" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

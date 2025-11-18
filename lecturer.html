@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lecturer dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="theme-light">
+  <header class="topbar">
+    <button class="hamburger" aria-label="Toggle menu">☰</button>
+    <div class="brand">Lecturer Dashboard</div>
+    <div class="top-actions">
+      <button id="toggleTheme" class="ghost">Dark mode</button>
+      <a href="login.html" class="ghost">Logout</a>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Primary">
+    <div class="sidebar-brand">👩🏽‍🏫 Lecturer</div>
+    <ul class="menu">
+      <li class="menu-item active" data-section="l-overview"><span>Dashboard</span></li>
+      <li class="menu-item has-sub">
+        <span>Courses ▾</span>
+        <ul class="submenu">
+          <li class="submenu-item" data-section="l-modules"><span>My modules</span></li>
+          <li class="submenu-item" data-section="l-assignments"><span>Assignments</span></li>
+          <li class="submenu-item" data-section="l-materials"><span>Materials</span></li>
+        </ul>
+      </li>
+      <li class="menu-item has-sub">
+        <span>Grades ▾</span>
+        <ul class="submenu">
+          <li class="submenu-item" data-section="l-grading"><span>Upload grades</span></li>
+          <li class="submenu-item" data-section="l-submissions"><span>View submissions</span></li>
+        </ul>
+      </li>
+      <li class="menu-item has-sub">
+        <span>Communication ▾</span>
+        <ul class="submenu">
+          <li class="submenu-item" data-section="l-messages"><span>Messages <span id="badgeUnread" class="badge hidden">0</span></span></li>
+          <li class="submenu-item" data-section="l-posts"><span>Posts (DVC approval)</span></li>
+          <li class="submenu-item" data-section="l-forum"><span>Forum/Q&A</span></li>
+        </ul>
+      </li>
+      <li class="menu-item" data-section="l-attendance"><span>Attendance</span></li>
+      <li class="menu-item" data-section="l-timetable"><span>Timetable</span></li>
+      <li class="menu-item" data-section="l-settings"><span>Settings</span></li>
+    </ul>
+  </aside>
+
+  <main class="content with-sidebar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <span>Lecturer</span> › <span id="crumb">Dashboard</span>
+    </nav>
+
+    <section id="l-overview" class="section active">
+      <div class="grid-3">
+        <div class="card"><h3>Weekly activity</h3><div id="lecWeekly"></div></div>
+        <div class="card"><h3>Student engagement</h3><div id="lecEngagement"></div></div>
+        <div class="card"><h3>Pending content</h3><div id="lecPendingContent"></div></div>
+      </div>
+      <div class="card">
+        <h3>Students</h3>
+        <ul id="studentList" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="l-modules" class="section">
+      <div class="card">
+        <h2>My modules</h2>
+        <form id="createModuleForm" class="inline">
+          <input type="text" id="moduleTitle" placeholder="Module title" required/>
+          <button type="submit" class="primary">Add module</button>
+        </form>
+        <div id="lecturerModules" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section id="l-assignments" class="section">
+      <div class="card">
+        <h2>Create assignment</h2>
+        <form id="createAssignmentForm">
+          <input type="text" id="newAssignmentTitle" placeholder="Assignment title" required/>
+          <textarea id="newAssignmentBody" placeholder="Instructions..." required></textarea>
+          <button type="submit" class="primary">Publish to students</button>
+        </form>
+        <div class="card" style="margin-top:10px;">
+          <h3>Received submissions</h3>
+          <ul id="receivedSubmissions" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="l-materials" class="section">
+      <div class="card">
+        <h2>Upload materials (DVC approval)</h2>
+        <form id="materialForm">
+          <input type="text" id="materialTitle" placeholder="Material title" required/>
+          <input type="file" id="materialFile" required/>
+          <button type="submit" class="primary">Submit to DVC</button>
+        </form>
+        <ul id="lecturerMaterials" class="list" style="margin-top:10px;"></ul>
+      </div>
+    </section>
+
+    <section id="l-grading" class="section">
+      <div class="card">
+        <h2>Upload grades</h2>
+        <form id="gradeUploadForm" class="grid-2">
+          <input type="text" id="gradeStudentName" placeholder="Student name" required/>
+          <input type="text" id="gradeTitle" placeholder="Course/Assessment" required/>
+          <input type="text" id="gradeScore" placeholder="Score (e.g., 85%)" required/>
+          <input type="text" id="gradeRemark" placeholder="Remark (e.g., Good work)" required/>
+          <button type="submit" class="primary">Save grade</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="l-submissions" class="section">
+      <div class="card">
+        <h2>Submissions</h2>
+        <ul id="receivedSubmissions2" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="l-messages" class="section">
+      <div class="card">
+        <h2>Messages</h2>
+        <ul id="lecturerInbox" class="list"></ul>
+        <form id="replyForm" style="margin-top:10px;">
+          <input type="text" id="replyTo" placeholder="Student name" required/>
+          <textarea id="replyText" placeholder="Write your reply..." required></textarea>
+          <button type="submit" class="primary">Reply</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="l-posts" class="section">
+      <div class="card">
+        <h2>Create post (DVC approval)</h2>
+        <form id="postForm">
+          <input type="text" id="postTitle" placeholder="Post title" required/>
+          <textarea id="postContent" placeholder="Write your post..." required></textarea>
+          <button type="submit" class="primary">Submit to DVC</button>
+        </form>
+        <ul id="lecturerPosts" class="list" style="margin-top:10px;"></ul>
+      </div>
+    </section>
+
+    <section id="l-forum" class="section">
+      <div class="card">
+        <h2>Forum/Q&A</h2>
+        <input type="search" id="forumSearchLect" placeholder="Search questions/tags"/>
+        <div id="forumListLect"></div>
+      </div>
+    </section>
+
+    <section id="l-attendance" class="section">
+      <div class="card">
+        <h2>Attendance</h2>
+        <form id="attendanceCreate">
+          <input type="text" id="attModule" placeholder="Module title" required/>
+          <button type="submit" class="primary">Create check-in</button>
+        </form>
+        <div id="attendanceList"></div>
+      </div>
+    </section>
+
+    <section id="l-timetable" class="section">
+      <div class="card">
+        <h2>Timetable</h2>
+        <form id="timetableCreate">
+          <input type="text" id="ttTitle" placeholder="Session title" required/>
+          <input type="datetime-local" id="ttStart" required/>
+          <input type="datetime-local" id="ttEnd" required/>
+          <button type="submit" class="primary">Add session</button>
+        </form>
+        <div id="timetableLect"></div>
+      </div>
+    </section>
+
+    <section id="l-settings" class="section">
+      <div class="card">
+        <h2>Settings</h2>
+        <button id="toggleTheme2" class="ghost">Toggle dark mode</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
